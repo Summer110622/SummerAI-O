@@ -27,7 +27,7 @@
         -webkit-font-smoothing: antialiased;
       }
       a { color: inherit; }
-      a:focus-visible, button:focus-visible {
+      a:focus-visible, button:focus-visible, summary:focus-visible {
         outline: 2px solid var(--accent);
         outline-offset: 5px;
         border-radius: 2px;
@@ -298,6 +298,39 @@
         letter-spacing: .13em;
         text-transform: uppercase;
       }
+      #github { scroll-margin-top: 30px; }
+      .repo-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        margin-bottom: 12px;
+      }
+      .repo-header .work-group-title { margin: 0; }
+      .repo-more summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 2px;
+        color: var(--accent);
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+        list-style: none;
+      }
+      .repo-more summary::-webkit-details-marker { display: none; }
+      .repo-more summary::after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        margin-right: 6px;
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg) translate(-2px, -2px);
+      }
+      .repo-more[open] summary::after { transform: rotate(225deg) translate(-2px, -2px); }
+      .repo-more summary:hover { text-decoration: underline; }
       .project-list { border-top: 1px solid var(--line); }
       .project {
         display: grid;
@@ -373,6 +406,7 @@
         .site-footer { margin-top: 65px; }
       }
       @media (max-width: 390px) {
+        .site-header { gap: 12px; }
         .site-nav { gap: 13px; }
         .site-nav a { font-size: 13px; }
         .wordmark { font-size: 36px; }
@@ -407,7 +441,7 @@
       <nav class="site-nav" aria-label="メインナビゲーション">
         <a href="#work">Work</a>
         <a href="./tokenizer/">Tokenizer</a>
-        <a href="https://github.com/Summer110622/SummerAI-O" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="#github">GitHub</a>
       </nav>
     </header>
 
@@ -433,7 +467,7 @@
           <button class="replay" id="replay" type="button" aria-label="文字とハヤブサのアニメーションをもう一度再生">↻ Replay</button>
         </div>
         <p class="intro">AIを研究し、つくり、公開する。</p>
-        <a class="hero-link" href="https://github.com/Summer110622/SummerAI-O" target="_blank" rel="noopener noreferrer">GitHubを見る <span aria-hidden="true">↗</span></a>
+        <a class="hero-link" href="#github">GitHubのリポジトリを見る <span aria-hidden="true">↓</span></a>
         </div>
         <div class="work-reveal" id="work-reveal" aria-hidden="true">
           <div class="portal-content">
@@ -456,15 +490,88 @@
           <a class="work-all" href="https://huggingface.co/summerAIO" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a>
         </div>
 
-        <div class="work-group" aria-labelledby="research-heading">
-          <h3 class="work-group-title" id="research-heading">Research</h3>
+        <div class="work-group" id="github" aria-labelledby="research-heading">
+          <div class="repo-header">
+            <h3 class="work-group-title" id="research-heading">GitHub repositories</h3>
+            <a class="work-all" href="https://github.com/Summer110622?tab=repositories" target="_blank" rel="noopener noreferrer">GitHubですべて見る ↗</a>
+          </div>
           <div class="project-list">
+            <a class="project" href="https://github.com/Summer110622/Pixel" target="_blank" rel="noopener noreferrer">
+              <span class="project-name">Pixel</span>
+              <span class="project-description">UTF-8を3バイトずつRGBにまとめて次の色を予測する言語モデル</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="project" href="https://github.com/Summer110622/PixelOmni" target="_blank" rel="noopener noreferrer">
+              <span class="project-name">PixelOmni</span>
+              <span class="project-description">テキスト・画像・音声・動画から文章を生成するモデル</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="project" href="https://github.com/Summer110622/Engramer" target="_blank" rel="noopener noreferrer">
+              <span class="project-name">Engramer</span>
+              <span class="project-description">質問の言い換えを認識し、登録済みの回答で生成を補助</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </a>
             <a class="project" href="https://github.com/Summer110622/SummerDeltaAttention" target="_blank" rel="noopener noreferrer">
               <span class="project-name">Summer Delta Attention</span>
-              <span class="project-description">Delta-rule state と KV archive の研究</span>
+              <span class="project-description">デルタ則と固定容量のKVアーカイブを組み合わせたAttention</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="project" href="https://github.com/Summer110622/RCLoRA" target="_blank" rel="noopener noreferrer">
+              <span class="project-name">RCLoRA</span>
+              <span class="project-description">FFTと回帰分析で、逆伝播なしに言語モデルの出力層を調整</span>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="project" href="https://github.com/Summer110622/W-SDA" target="_blank" rel="noopener noreferrer">
+              <span class="project-name">W-SDA</span>
+              <span class="project-description">重みの差分を共有して言語モデルを分散学習する実験</span>
               <span class="project-arrow" aria-hidden="true">↗</span>
             </a>
           </div>
+          <details class="repo-more">
+            <summary>開発ツール・アプリ（8件）</summary>
+            <div class="project-list">
+              <a class="project" href="https://github.com/Summer110622/pixelmap" target="_blank" rel="noopener noreferrer">
+                <span class="project-name">PixelMap</span>
+                <span class="project-description">バイト列をRGBのページ単位で読み込むPyTorch用データセット</span>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="project" href="https://github.com/Summer110622/Attention-Board" target="_blank" rel="noopener noreferrer">
+                <span class="project-name">Attention Board</span>
+                <span class="project-description">ブロックでAttentionを設計し、PyTorchコードを出力</span>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="project" href="https://github.com/Summer110622/LongBook-GDN" target="_blank" rel="noopener noreferrer">
+                <span class="project-name">LongBook-GDN</span>
+                <span class="project-description">Longbook27のGGUF向けローカル推論クライアント（開発中）</span>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="project" href="https://github.com/Summer110622/Summer.sh" target="_blank" rel="noopener noreferrer">
+                <span class="project-name">Summer.sh</span>
+                <span class="project-description">Qwen3.5 MoEのGGUF情報からllama.cppの起動設定を生成</span>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="project" href="https://github.com/Summer110622/Ornith.sh" target="_blank" rel="noopener noreferrer">
+                <span class="project-name">Ornith.sh</span>
+                <span class="project-description">対話モードとAPIサーバーを選べるllama.cppランチャー</span>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="project" href="https://github.com/Summer110622/JavaMD" target="_blank" rel="noopener noreferrer">
+                <span class="project-name">JavaMD</span>
+                <span class="project-description">ブラウザでコードを実行しながら学べる日本語のJava入門</span>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="project" href="https://github.com/Summer110622/pasta" target="_blank" rel="noopener noreferrer">
+                <span class="project-name">pasta</span>
+                <span class="project-description">BukkitプラグインのバイトコードをFolia向けに変換</span>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="project" href="https://github.com/Summer110622/Life" target="_blank" rel="noopener noreferrer">
+                <span class="project-name">Life / EMBER</span>
+                <span class="project-description">物語の選択に応じて、ブラウザ上のAIが手紙を書くゲーム</span>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </details>
         </div>
 
         <div class="work-group" aria-labelledby="models-heading">
@@ -528,7 +635,7 @@
 
     <footer class="site-footer container">
       <span>© 2026 summerAI/O</span>
-      <a href="https://github.com/Summer110622/SummerAI-O" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://github.com/Summer110622/SummerAI-O" target="_blank" rel="noopener noreferrer">サイトのソース ↗</a>
     </footer>
 
     <script>
